@@ -118,32 +118,22 @@
 // Published overrides are optional. Keep the static site usable offline.
 (function renderCMS(){
   const site = 'amyskin';
+  const productFolder = 'formulas';
+  const mainPages = ['index','categories','brand','packaging','about','quote'];
   async function read(type,slug){
     const query = new URLSearchParams({site,type,slug});
     const response = await fetch('https://website-admin.ropureoem.workers.dev/api/content?'+query,{credentials:'omit',referrerPolicy:'no-referrer'});
     if(!response.ok) throw Error('Content unavailable');
     return (await response.json())[0];
   }
-  function seo(item){
+  function applySeo(item){
     if(item.seo_title) document.title=item.seo_title;
     const meta=document.querySelector('meta[name="description"]');
     if(meta && item.seo_desc) meta.content=item.seo_desc;
   }
-  const article=document.querySelector('[data-cms-article]');
-  if(article){
-    const title=article.querySelector('h1');
-    const slug=new URLSearchParams(location.search).get('slug');
-    if(!slug){title.textContent='Article not found';return;}
-    read('article',slug).then(item=>{
-      if(!item){title.textContent='Article not found';return;}
-      document.title=title.textContent=item.title;
-      seo(item);
-      article.querySelector('[data-body]').textContent=item.body;
-    }).catch(()=>{title.textContent='Unable to load this article. Please try again.';});
-  }
-  if(document.querySelector('[data-cms]')) read('page','site').then(item=>{
-    if(!item)return;
-    const fields={'home.hero_title':item.hero_title,'home.hero_subtitle':item.hero_subtitle,
+  function setText(el,value){ if(el && value) el.textContent=value; }
+  function applySite(item,pageOverridesHero){
+    const fields={'home.hero_title':pageOverridesHero?'':item.hero_title,'home.hero_subtitle':pageOverridesHero?'':item.hero_subtitle,
       'contact.email':item.email,'contact.phone':item.phone,'seo.title':item.seo_title,'seo.desc':item.seo_desc};
     document.querySelectorAll('[data-cms]').forEach(el=>{
       const key=el.dataset.cms,value=fields[key];
@@ -159,19 +149,80 @@
     if(item.phone) document.querySelectorAll('.wa-float').forEach(a=>a.href='https://wa.me/'+item.phone.replace(/\D/g,''));
     const form=document.querySelector('form[action^="mailto:"]');
     if(item.email && form)form.action='mailto:'+item.email;
-  }).catch(()=>{});
-  document.querySelectorAll('[data-cms-product]').forEach(card=>{
-    read('product',card.dataset.cmsProduct).then(item=>{
-      if(!item)return;
-      const fields={name:item.title,specs:item.specs,image:item.image_url,desc:item.body};
-      card.querySelectorAll('[data-cms-field]').forEach(el=>{
-        const key=el.dataset.cmsField,value=fields[key];
-        if(!value)return;
-        if(key==='image'){
-          if(/^https?:\/\//i.test(value)){el.src=value;el.alt=item.title;}
-        }else el.textContent=value;
-      });
-      if(card.tagName==='MAIN')seo(item);
-    }).catch(()=>{});
-  });
+  }
+  function applyProduct(item){
+    if(!item)return;
+    setText(document.querySelector('main h1')||document.querySelector('h1'),item.title);
+    const lead=document.querySelector('.lede,.lead');
+    setText(lead,item.body);
+    if(item.specs){
+      let el=document.querySelector('[data-cms-field="specs"], dl.spec, table.specs');
+      if(!el && lead){
+        const next=lead.nextElementSibling;
+        if(next && next.tagName==='P' && !next.querySelector('a,button')) el=next;
+        else { el=document.createElement('p'); lead.after(el); }
+      }
+      if(el){ el.textContent=item.specs; el.style.whiteSpace='pre-wrap'; }
+    }
+    if(item.image_url && /^https?:\/\//i.test(item.image_url)){
+      let img=document.querySelector('.product-img img, .detail img, [data-cms-field="image"]');
+      if(!img){
+        img=document.createElement('img');
+        img.style.maxWidth='100%';
+        const h=document.querySelector('h1');
+        if(h) h.after(img);
+      }
+      if(img){ img.src=item.image_url; if(item.title) img.alt=item.title; }
+    }
+    applySeo(item);
+  }
+  async function init(){
+    const path=location.pathname;
+    const slugParam=new URLSearchParams(location.search).get('slug');
+    const article=document.querySelector('[data-cms-article]');
+    if(article){
+      const title=article.querySelector('h1');
+      if(!slugParam){title.textContent='Article not found';return;}
+      try{
+        const item=await read('article',slugParam);
+        if(!item){title.textContent='Article not found';return;}
+        document.title=title.textContent=item.title;
+        applySeo(item);
+        article.querySelector('[data-body]').textContent=item.body||'';
+      }catch{title.textContent='Unable to load this article. Please try again.';}
+      return;
+    }
+    const productPage=document.querySelector('[data-cms-product-page]');
+    if(productPage){
+      const title=productPage.querySelector('h1');
+      if(!slugParam){title.textContent='Product not found';return;}
+      try{
+        const item=await read('product',slugParam);
+        if(!item){title.textContent='Product not found';return;}
+        document.title=title.textContent=item.title;
+        applySeo(item);
+        const img=productPage.querySelector('[data-img]');
+        if(img && item.image_url){img.src=item.image_url;img.alt=item.title;img.hidden=false;}
+        productPage.querySelector('[data-body]').textContent=item.body||'';
+        productPage.querySelector('[data-specs]').textContent=item.specs||'';
+      }catch{title.textContent='Unable to load this product. Please try again.';}
+      return;
+    }
+    const pageMatch=/^\/([a-z-]+)\.html$/.exec(path) || (path==='/'?['','index']:null);
+    const pageSlug=pageMatch && mainPages.includes(pageMatch[1]) ? pageMatch[1] : null;
+    const prodMatch=new RegExp('^/'+productFolder+'/([^/]+)\\.html$').exec(path);
+    const [siteItem,pageItem,productItem]=await Promise.all([
+      document.querySelector('[data-cms]') ? read('page','site').catch(()=>null) : Promise.resolve(null),
+      pageSlug ? read('page',pageSlug).catch(()=>null) : Promise.resolve(null),
+      prodMatch ? read('product',decodeURIComponent(prodMatch[1])).catch(()=>null) : Promise.resolve(null)
+    ]);
+    if(siteItem) applySite(siteItem, !!(pageItem && (pageItem.title || pageItem.body)));
+    if(pageItem){
+      setText(document.querySelector('main h1')||document.querySelector('h1'),pageItem.title);
+      setText(document.querySelector('.lede,.lead,.sub'),pageItem.body);
+      applySeo(pageItem);
+    }
+    applyProduct(productItem);
+  }
+  init().catch(()=>{});
 })();
