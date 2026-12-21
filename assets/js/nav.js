@@ -119,6 +119,7 @@
 (function renderCMS(){
   const site = 'amyskin';
   const productFolder = 'formulas';
+  const articleFolder = 'blog';
   const mainPages = ['index','categories','brand','packaging','about','quote'];
   async function read(type,slug){
     const query = new URLSearchParams({site,type,slug});
@@ -176,6 +177,22 @@
     }
     applySeo(item);
   }
+  function applyArticle(item){
+    if(!item)return;
+    setText(document.querySelector('main h1')||document.querySelector('h1'),item.title);
+    setText(document.querySelector('.lede,.lead'),item.body);
+    if(item.image_url && /^https?:\/\//i.test(item.image_url)){
+      let img=document.querySelector('main img');
+      if(!img){
+        img=document.createElement('img');
+        img.style.maxWidth='100%';
+        const h=document.querySelector('h1');
+        if(h) h.after(img);
+      }
+      if(img){ img.src=item.image_url; if(item.title) img.alt=item.title; }
+    }
+    applySeo(item);
+  }
   async function init(){
     const path=location.pathname;
     const slugParam=new URLSearchParams(location.search).get('slug');
@@ -211,10 +228,13 @@
     const pageMatch=/^\/([a-z-]+)\.html$/.exec(path) || (path==='/'?['','index']:null);
     const pageSlug=pageMatch && mainPages.includes(pageMatch[1]) ? pageMatch[1] : null;
     const prodMatch=new RegExp('^/'+productFolder+'/([^/]+)\\.html$').exec(path);
-    const [siteItem,pageItem,productItem]=await Promise.all([
+    const artMatch=new RegExp('^/'+articleFolder+'/([^/]+)\\.html$').exec(path);
+    const articleSlug=artMatch?decodeURIComponent(artMatch[1]):(path==='/blog.html'?'blog':null);
+    const [siteItem,pageItem,productItem,articleItem]=await Promise.all([
       document.querySelector('[data-cms]') ? read('page','site').catch(()=>null) : Promise.resolve(null),
       pageSlug ? read('page',pageSlug).catch(()=>null) : Promise.resolve(null),
-      prodMatch ? read('product',decodeURIComponent(prodMatch[1])).catch(()=>null) : Promise.resolve(null)
+      prodMatch ? read('product',decodeURIComponent(prodMatch[1])).catch(()=>null) : Promise.resolve(null),
+      articleSlug ? read('article',articleSlug).catch(()=>null) : Promise.resolve(null)
     ]);
     if(siteItem) applySite(siteItem, !!(pageItem && (pageItem.title || pageItem.body)));
     if(pageItem){
@@ -223,6 +243,7 @@
       applySeo(pageItem);
     }
     applyProduct(productItem);
+    applyArticle(articleItem);
   }
   init().catch(()=>{});
 })();
