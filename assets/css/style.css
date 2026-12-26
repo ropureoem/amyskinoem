@@ -416,7 +416,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 /* ---- home hero 2026-11-09: real lab photo, blurred, dark overlay (replaces gold-jar render) ---- */
 /* Appended last so it wins over the earlier .home .hero (white) rules; VI rules untouched. */
 .home .hero{position:relative;overflow:hidden;background-color:#06203f;color:#F5EFE6;padding:64px 0 56px}
-.home .hero::before{content:"";position:absolute;inset:-24px;background-image:url(../img/hero-founder-v6.jpg);background-position:right center;background-size:cover;background-repeat:no-repeat;z-index:0}
+.home .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 380px at 88% -12%,rgba(201,168,106,.20),transparent 62%),radial-gradient(640px 360px at -6% 112%,rgba(255,206,186,.13),transparent 58%),linear-gradient(115deg,#06203f 0%,#0a2f5c 58%,#04182e 100%);z-index:0}
 .home .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,32,63,.88) 0%,rgba(6,32,63,.62) 55%,rgba(6,32,63,.35) 100%);z-index:1}
 .home .hero .wrap{position:relative;z-index:2}
 .home .hero-model{display:none}
@@ -689,3 +689,31 @@ footer.site{border-top:1px solid transparent;border-image:linear-gradient(90deg,
 .hero{background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(201,168,106,.08),transparent 70%),linear-gradient(160deg,#06203f 0%,#0a2f5c 65%,#04182e 100%)}
 .video-slot{background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(201,168,106,.08),transparent 70%),linear-gradient(160deg,#06203f 0%,#0a2f5c 65%,#04182e 100%)}
 .bottom-nav{box-shadow:0 -10px 28px rgba(4,24,46,.5)}
+
+/* ---- 2026-12-26 detail polish: person poster removed (hero is pure navy
+   gradient + gold/peach glow), lit hairlines, gradient underlines,
+   card/button glow coordinated with the navy cover ---- */
+::selection{background:rgba(201,168,106,.35);color:#fff}
+.topbar{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(201,168,106,.5),rgba(255,206,186,.5),transparent) 1}
+header.site{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(201,168,106,.45),rgba(255,206,186,.45),transparent) 1;box-shadow:0 10px 30px rgba(4,24,46,.5),inset 0 -1px 0 rgba(201,168,106,.12)}
+body.home .hero{box-shadow:inset 0 -1px 0 rgba(201,168,106,.35),inset 0 -18px 32px -24px rgba(201,168,106,.45)}
+body.home .hero .eyebrow{border-bottom:0;background:linear-gradient(90deg,#C9A86A,#ffceba,transparent) left bottom/100% 2px no-repeat}
+body.home .eyebrow{text-shadow:0 0 14px rgba(201,168,106,.35)}
+body.home .svc-card{background:linear-gradient(160deg,#0d3057,#0a2a4d 55%,#07203f);border:1px solid rgba(201,168,106,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(4,24,46,.45);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+body.home .svc-card:hover{border-color:rgba(255,206,186,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(201,168,106,.25),0 0 22px rgba(201,168,106,.28),0 18px 40px rgba(4,24,46,.55);transform:translateY(-2px)}
+body.home .svc-thumb{box-shadow:inset 0 0 0 1px rgba(201,168,106,.35)}
+body.home .svc-link{border-bottom:0;background:linear-gradient(90deg,#C9A86A,#ffceba) left bottom/100% 2px no-repeat;padding-bottom:3px}
+body.home .card,body.home .step,body.home .ing-card,body.home .cert-badge,body.home .b-director,body.home .b-fig,body.home .video-slot{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(4,24,46,.4)}
+body.home .shop .card{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+body.home .shop .card:hover{border-color:rgba(255,206,186,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 20px rgba(201,168,106,.25),0 16px 36px rgba(4,24,46,.5);transform:translateY(-2px)}
+.btn,header.site .btn,.hero .btn,.cta-dark .btn{box-shadow:0 6px 18px rgba(201,168,106,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:hover,header.site .btn:hover,.hero .btn:hover,.cta-dark .btn:hover{box-shadow:0 0 18px rgba(255,206,186,.45),0 10px 24px rgba(201,168,106,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+body.home .stats .wrap{border-top:1px solid transparent;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(201,168,106,.55),rgba(255,206,186,.55),transparent) 1}
+body.home .stats b{text-shadow:0 0 18px rgba(201,168,106,.35)}
+body.home .brand-band{box-shadow:0 16px 40px rgba(4,24,46,.45),inset 0 0 0 1px rgba(201,168,106,.25)}
+body.home .cta-dark{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(201,168,106,.55),rgba(255,206,186,.55),transparent) 1;box-shadow:inset 0 24px 40px -32px rgba(201,168,106,.5)}
+body.home .cover26 .facts26{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,206,186,.6),transparent) 1}
+body.home .cover26 .actions26 a:first-child{box-shadow:0 0 20px rgba(255,206,186,.35),0 10px 26px rgba(4,24,46,.45)}
+.bottom-nav{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,206,186,.6),transparent) 1}
+a:focus-visible,button:focus-visible{outline:2px solid rgba(255,206,186,.9);outline-offset:3px;box-shadow:0 0 14px rgba(255,206,186,.45)}
+@media(prefers-reduced-motion:reduce){body.home .svc-card,body.home .shop .card{transition:none}body.home .svc-card:hover,body.home .shop .card:hover{transform:none}}
