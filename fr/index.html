@@ -38,19 +38,34 @@ body.home section{background:transparent}
 body.home section.alt{background:transparent}
 body.home a{color:#F5EFE6}
 body.home a:hover{color:#C9A86A}
-header.site{background:#0A0908;border-bottom:1px solid rgba(201,168,106,.25)}
+.topbar,header.site{color:#F5EFE6;background:#06203f;border-bottom:1px solid rgba(201,168,106,.25)}
 header.site nav.main a{color:#F5EFE6}
-.mobile-menu{background:#0A0908}
-.mobile-menu a.btn{color:#000000!important}
+.mobile-menu{background:#06203f;border-top:1px solid #ffceba40}
+header.site .nav-toggle span{background:#F5EFE6}
+header.site .logo img{margin-right:-26px}
+header.site .logo span.logo-oem{margin-left:0;padding-left:9px;letter-spacing:1.5px}
+header.site a:not(.btn):hover,.bottom-nav a:not(.quote):hover{color:#ffceba}
+@media(min-width:901px){
+ header.site .nav{gap:16px;justify-content:space-between}
+ header.site nav.main{gap:clamp(6px,1vw,16px);margin-left:0}
+ header.site nav.main a{font-size:13px;letter-spacing:0}
+ header.site .nav>.language-switch{display:grid;grid-template-columns:repeat(12,27px);gap:2px;margin:0;max-width:none;flex:none}
+ header.site .nav>.language-switch a{font-size:11px;padding:5px 0;text-align:center}
+}
+@media(min-width:901px) and (max-width:1279px){
+ header.site .nav>.language-switch{grid-template-columns:repeat(6,27px)}
+}
 .video-slot .play{color:#0A0908}
 .mobile-menu a{color:#F5EFE6}
-body.home .hero{background-color:#0A0908;background-image:radial-gradient(ellipse at 50% 0%,rgba(201,168,106,.06),transparent 60%),linear-gradient(90deg,rgba(10,9,8,.88) 0%,rgba(10,9,8,.62) 55%,rgba(10,9,8,.35) 100%),url(assets/img/hero-founder-v6.jpg);background-position:right center;background-size:cover;background-repeat:no-repeat;color:#F5EFE6}
+body.home .hero{background-color:#0A0908;background-image:radial-gradient(ellipse at 50% 0%,rgba(201,168,106,.06),transparent 60%),linear-gradient(90deg,rgba(10,9,8,.88) 0%,rgba(10,9,8,.62) 55%,rgba(10,9,8,.35) 100%),url(../assets/img/hero-founder-v6.jpg);background-position:right center;background-size:cover;background-repeat:no-repeat;color:#F5EFE6}
 body.home .hero h1{color:#F5EFE6}
 body.home .hero p.lead{color:#F5EFE6}
 body.home .hero .eyebrow{color:#C9A86A;border-bottom:2px solid #C9A86A}
 body.home .btn,header.site .btn{background:linear-gradient(180deg,#D8BC7E,#C9A86A);color:#0D0B09!important;border-color:transparent}
 body.home .btn:hover,header.site .btn:hover{background:linear-gradient(180deg,#D8BC7E,#C9A86A)}
 body.home .btn.ghost{background:transparent;border:1.5px solid rgba(201,168,106,.25);color:#F5EFE6!important}
+body.home header.site a.btn,.bottom-nav a.quote,.bottom-nav a.quote:hover{color:#06203f!important}
+body.home header.site a.btn:hover{background:#ffceba}
 body.home .svc-card,body.home .ing-card,body.home .card,body.home .step{background:#181310;border:1px solid rgba(201,168,106,.25);color:#F5EFE6}
 body.home .svc-card p,body.home .ing-card p,body.home .card p,body.home .step p{color:#B8B0A4}
 body.home .svc-img,body.home .svc-thumb{background:#F5EFE6}
@@ -60,7 +75,7 @@ body.home .shop .card h3{color:#F5EFE6}
 body.home .shop .card p{color:#B8B0A4}
 body.home .shop a.card:hover{border-color:#C9A86A}
 body.home .tag{color:#B8B0A4}
-body.home .stats{background:#0D0B09 url(assets/img/stats-bg-v2.jpg) center/cover no-repeat}body.home .stats .wrap{border-top:1px solid rgba(201,168,106,.25);border-bottom:1px solid rgba(201,168,106,.25)}
+body.home .stats{background:#0D0B09 url(../assets/img/stats-bg-v2.jpg) center/cover no-repeat}body.home .stats .wrap{border-top:1px solid rgba(201,168,106,.25);border-bottom:1px solid rgba(201,168,106,.25)}
 body.home .stats b{font-size:46px;background:linear-gradient(#E9C979,#C9A86A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 body.home .stats span{color:#B8B0A4}@media(max-width:900px){body.home .stats b{font-size:32px}}
 body.home .step b{color:#C9A86A}
@@ -84,10 +99,10 @@ footer.site{background:#0A0908}
 footer.site p{color:#B8B0A4}
 footer.site a{color:#F5EFE6}
 footer.site .social a{color:#F5EFE6}
-.bottom-nav{background:#181310;border-top:2px solid #C9A86A;box-shadow:0 -10px 28px rgba(0,0,0,.45)}
+.bottom-nav{background:#06203f;border-top:1px solid #ffceba40;box-shadow:none}
 .bottom-nav a{color:#F5EFE6}
-.bottom-nav a.quote{background:linear-gradient(180deg,#D8BC7E,#C9A86A);color:#0D0B09}
-@media (hover:none){.bottom-nav a.quote:hover{background:linear-gradient(180deg,#D8BC7E,#C9A86A);color:#0D0B09}}
+.bottom-nav a.quote{background:linear-gradient(180deg,#D8BC7E,#C9A86A);color:#06203f}
+.bottom-nav a.quote:hover{background:#ffceba;color:#06203f}
 /* new blocks for the 9-point framework */
 .b-fig{margin:0 0 14px;border:1px solid rgba(201,168,106,.25);border-radius:14px;overflow:hidden;background:#181310}
 .b-fig img{display:block;width:100%;height:auto}
@@ -122,7 +137,48 @@ footer.site .social a{color:#F5EFE6}
 <header class="site"><div class="nav"><a class="logo" href="index.html"><img src="../assets/img/logo-e-rev.svg" alt="AMY SKIN" height="44"><span class="logo-oem">OEM / ODM</span></a><nav class="main" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="categories.html">Produits</a><a href="categories.html">Formules</a><a href="process.html">Processus OEM/ODM</a><a href="packaging.html">Emballage</a><a href="certifications.html">Attestations</a><a href="about.html">À propos</a><a href="blog.html">Blog</a><a class="btn small" href="quote.html">Obtenez un devis</a></nav><nav aria-label="Sélection de la langue" class="language-switch"><a data-language="en" href="../index.html" hreflang="en" lang="en">EN</a><a data-language="zh" href="../zh/index.html" hreflang="zh" lang="zh">ZH</a><a data-language="es" href="../es/index.html" hreflang="es" lang="es">ES</a><a data-language="pt" href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a data-language="it" href="../it/index.html" hreflang="it" lang="it">IT</a><a data-language="ru" href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a data-language="ar" href="../ar/index.html" hreflang="ar" lang="ar">AR</a><a aria-current="true" data-language="fr" href="index.html" hreflang="fr" lang="fr">FR</a><a data-language="id" href="../id/index.html" hreflang="id" lang="id">ID</a><a data-language="ja" href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a data-language="de" href="../de/index.html" hreflang="de" lang="de">DE</a><a data-language="th" href="../th/index.html" hreflang="th" lang="th">TH</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="categories.html">Produits</a><a href="categories.html">Formules</a><a href="process.html">Processus OEM/ODM</a><a href="packaging.html">Emballage</a><a href="certifications.html">Attestations</a><a href="about.html">À propos</a><a href="blog.html">Blog</a><a class="btn" href="quote.html">Obtenez un devis</a><nav aria-label="Sélection de la langue" class="language-switch"><a data-language="en" href="../index.html" hreflang="en" lang="en">EN</a><a data-language="zh" href="../zh/index.html" hreflang="zh" lang="zh">ZH</a><a data-language="es" href="../es/index.html" hreflang="es" lang="es">ES</a><a data-language="pt" href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a data-language="it" href="../it/index.html" hreflang="it" lang="it">IT</a><a data-language="ru" href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a data-language="ar" href="../ar/index.html" hreflang="ar" lang="ar">AR</a><a aria-current="true" data-language="fr" href="index.html" hreflang="fr" lang="fr">FR</a><a data-language="id" href="../id/index.html" hreflang="id" lang="id">ID</a><a data-language="ja" href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a data-language="de" href="../de/index.html" hreflang="de" lang="de">DE</a><a data-language="th" href="../th/index.html" hreflang="th" lang="th">TH</a></nav></nav></header>
 <main>
 <!-- 1 · Hero + services -->
-<section class="hero"><img class="hero-model" src="../assets/img/hero-model-cutout.webp" alt="" aria-hidden="true"><div class="wrap"><span class="eyebrow">AMY SKIN / STUDIO OEM DE SOINS DE LA PEAU</span><h1>Fabricant de soins de santé OEM.<br>Construit pour votre marque.</h1><p class="lead">Commencez à partir de 10,000 formules prêtes — puis nous échantillonnons et personnalisons une formule faite pour votre marque uniquement.</p><p><a class="btn" href="categories.html">Parcourir les formules</a> <a class="btn ghost" href="quote.html">Discuter de votre projet</a></p><ul class="hero-proof"><li><strong>MOQ 1,000 unités / SKU</strong></li><li><strong>10,000 formules prêtes à l'emploi</strong></li><li><strong>8 catégories de produits</strong></li></ul></div><div class="wrap svc-strip"><div class="sec-head"><span class="eyebrow">Ce que nous faisons</span><h2>Construisez votre produit</h2><p class="sub">Trois services, une usine. Choisissez un point de départ — l'équipe de l'usine s'occupe du reste.</p></div><div class="svc-grid">
+<style>
+body.home section.cover26{--accent:#ffceba;position:relative;isolation:isolate;background:linear-gradient(115deg,#06203f,#0a2f5c);color:white;font-family:Arial,sans-serif;overflow:hidden}
+.cover26 img{position:absolute;z-index:-1;right:0;top:0;width:56%;height:clamp(542px,calc(62vh + 42px),822px);object-fit:cover;object-position:50% center;mask-image:radial-gradient(ellipse 50% 50%,#000 45%,transparent 100%)}
+@media(min-width:901px){body.home section.cover26{min-height:calc(100vh - 96px)}}
+.cover26 .content26{width:88%;max-width:1360px;margin:auto;padding:0}
+.cover26 .copy26{min-height:clamp(500px,62vh,780px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cover26 h1{font:bold min(4.45vw,72px)/1.06 Arial,sans-serif;letter-spacing:-.05em;color:white;margin:0;max-width:none}
+.cover26 h1 span{display:block;color:var(--accent)}
+.cover26 .copy26 p{font:400 clamp(17px,1.36vw,21px)/1.55 Arial,sans-serif;color:#d3e3f5;max-width:min(38vw,510px);margin:24px 0 32px}
+.cover26 .actions26{display:flex;gap:14px}
+.cover26 .actions26 a{display:inline-flex;align-items:center;justify-content:center;padding:0 24px;height:54px;border:1px solid #b3cadf;border-radius:40px;color:white;font:bold 16px Arial,sans-serif;text-decoration:none}
+.cover26 .actions26 a:first-child{background:var(--accent);border-color:var(--accent);color:#06203f}
+.cover26 .actions26 a:hover{box-shadow:0 0 0 3px #fff6}
+.cover26 .facts26{border-top:1px solid #ffffff45;display:flex;padding:36px 0 44px;text-align:center}
+.cover26 .facts26 div{flex:1;color:#d3e3f5;font:16px/1.35 Arial,sans-serif}
+.cover26 .facts26 div+div{border-left:1px solid #ffffff45}
+.cover26 .facts26 strong{display:block;color:white;font:bold 40px/1.15 Arial,sans-serif;letter-spacing:-.04em;margin-bottom:6px}
+@media(max-width:900px){
+.cover26 .content26{width:100%}
+.cover26 .copy26{min-height:0;align-items:center;text-align:center;padding:28px 12px 0}
+.cover26 h1{font-size:min(8.95vw,54px)}
+.cover26 .copy26 p{max-width:470px;font-size:16px;line-height:1.45;margin:16px 5px 21px}
+.cover26 .actions26{gap:9px}
+.cover26 .actions26 a{font-size:min(3.55vw,16px);padding:0 3.3vw;height:46px}
+.cover26 img{position:relative;display:block;width:100%;height:min(68vw,390px);object-position:center;mask-image:radial-gradient(ellipse 50% 50%,#000 60%,transparent 100%)}
+.cover26 .facts26{margin:0 12px;padding:19px 0 23px}
+.cover26 .facts26 div{font-size:min(3.1vw,15px);padding:0 4px}
+.cover26 .facts26 strong{font-size:min(6.5vw,32px)}
+}
+</style>
+<section class="cover26">
+ <div class="content26">
+  <div class="copy26">
+   <h1>Fabricant de soins de santé OEM.<span>Construit pour votre marque.</span></h1>
+   <p>Commencez à partir de 10,000 formules prêtes — puis nous échantillonnons et personnalisons une formule faite pour votre marque uniquement.</p>
+   <div class="actions26"><a href="categories.html">Parcourir les formules</a> <a href="quote.html">Discuter de votre projet</a></div>
+  </div>
+  <img src="../assets/img/quote-still-life.webp" alt="" fetchpriority="high">
+  <div class="facts26"><div><strong>1,000</strong>MOQ  unités / SKU</div><div><strong>10,000</strong>formules prêtes à l'emploi</div><div><strong>8</strong>catégories de produits</div></div>
+ </div>
+</section>
+<section class="hero"><div class="wrap svc-strip"><div class="sec-head"><span class="eyebrow">Ce que nous faisons</span><h2>Construisez votre produit</h2><p class="sub">Trois services, une usine. Choisissez un point de départ — l'équipe de l'usine s'occupe du reste.</p></div><div class="svc-grid">
 <a class="svc-card" href="categories.html"><div class="svc-thumb"><img src="../assets/img/products/vi-shelf-lineup.png" alt="Préparations pour la peau d&#x27;Amy — Sérum de vitamine C, Sérum de niacinamide, Crème hydratante et toner hydratant" width="1600" height="900" decoding="async"></div><div class="svc-body"><h3>Formulation</h3><p>Commencez à partir de 10,000 formules prêtes — chaque marque obtient sa propre formule, échantillonnée selon vos besoins.</p><span class="svc-link">Afficher les formules →</span></div></a>
 <a class="svc-card" href="packaging.html"><div class="svc-thumb"><img src="../assets/img/packaging-navy.png" alt="Emballage en marque privée — boîte cadeau rigide et sac de magasinage en papier" width="1600" height="1000" decoding="async"></div><div class="svc-body"><h3>Emballage</h3><p>Bouteilles, pots, tubes, pompes, boîtes et étiquettes — votre logo et vos œuvres d'art sur chaque emballage, approuvés avant l'impression.</p><span class="svc-link">Options d'emballage →</span></div></a>
 <a class="svc-card" href="quote.html"><div class="svc-thumb"><img src="../assets/img/quote-still-life.webp" alt="Label privé — votre marque, fabriqué par notre équipe d&#x27;usine" width="2048" height="1152" decoding="async"></div><div class="svc-body"><h3>Étiquetage privé</h3><p>Votre marque sur chaque paquet, de <span class="nowrap">MOQ 1,000</span> unités par SKU. Échantillonner d'abord, en vrac après approbation.</p><span class="svc-link">Obtenir un devis →</span></div></a>
