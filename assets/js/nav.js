@@ -247,3 +247,17 @@
   }
   init().catch(()=>{});
 })();
+
+/* Need help floating button — parity with water site, injected site-wide */
+(function () {
+  if (document.querySelector('.help')) return;
+  var labels = {en:'Need help?',zh:'需要帮助？',es:'¿Necesita ayuda?',pt:'Precisa de ajuda?',it:'Serve aiuto?',ru:'Нужна помощь?',ar:'تحتاج مساعدة؟',fr:"Besoin d'aide ?",id:'Butuh bantuan?',ja:'お手伝いします',de:'Brauchen Sie Hilfe?',th:'ต้องการความช่วยเหลือ?'};
+  var lang = (document.documentElement.lang || 'en').slice(0,2);
+  var a = document.createElement('a');
+  a.className = 'help';
+  a.href = 'https://wa.me/8618928823858';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = labels[lang] || labels.en;
+  document.body.appendChild(a);
+})();
